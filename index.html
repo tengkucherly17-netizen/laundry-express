@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laundry Express | Fresh & Fluffy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f4a9c2;
+  --pink-light: #fff0f5;
+  --blue: #b9e5f7;
+  --blue-dark: #78b9d5;
+  --cream: #fffaf0;
+  --text: #655d68;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button, a { font-family: inherit; }
+
+a { text-decoration: none; color: inherit; }
+
+.dots {
+  background-color: var(--pink-light);
+  background-image: radial-gradient(var(--pink) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.dots-blue {
+  background-color: #eaf8ff;
+  background-image: radial-gradient(#a9d9ed 2px, transparent 2px);
+  background-size: 25px 25px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: rgba(255,255,255,.9);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 20px #e9cbd455;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: #e78eae;
+}
+
+.logo span { color: var(--blue-dark); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: #e78eae; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 50px;
+  background: var(--pink);
+  color: white;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #e58eac;
+  transition: .2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #e58eac;
+}
+
+.btn-blue {
+  background: var(--blue-dark);
+  box-shadow: 0 6px 0 #69a9c5;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 75px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 10% 20%, #fce1eb 0 9%, transparent 10%),
+    radial-gradient(circle at 90% 80%, #dff3fb 0 12%, transparent 13%),
+    var(--cream);
+}
+
+.hero-content { max-width: 570px; }
+
+.tag {
+  display: inline-block;
+  background: #ffe3ee;
+  color: #d77d9e;
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  color: #df8eae;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: #83c6e2; }
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.hero-art {
+  flex: 1;
+  max-width: 430px;
+  min-height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.bunny {
+  font-size: 165px;
+  filter: drop-shadow(0 18px 12px #d6b8c5);
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+.bubble {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #d5f0fb;
+  box-shadow: inset -10px -10px 15px #9bcfe5, inset 8px 8px 12px white, 0 12px 20px #b6d9e855;
+}
+
+.bubble.one { top: 25px; left: 25px; }
+.bubble.two { bottom: 25px; right: 20px; width: 65px; height: 65px; background: #ffdce9; box-shadow: inset -8px -8px 12px #edacc5, inset 8px 8px 12px white; }
+
+.sparkle {
+  position: absolute;
+  color: #e9a0ba;
+  font-size: 35px;
+}
+
+.sparkle.a { top: 35px; right: 45px; }
+.sparkle.b { bottom: 40px; left: 35px; color: #83c6e2; }
+
+section { padding: 85px 8%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title small {
+  color: #df8eae;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #d987a8;
+  margin-top: 8px;
+}
+
+.section-title p {
+  margin-top: 10px;
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  background: white;
+}
+
+.about-art {
+  min-width: 230px;
+  text-align: center;
+  background: #e8f7fd;
+  padding: 40px;
+  border-radius: 45% 45% 35% 35%;
+  box-shadow: 0 15px 30px #c9e5ef;
+}
+
+.about-art span {
+  font-size: 115px;
+  display: block;
+  filter: drop-shadow(0 10px 8px #c5b0b9);
+}
+
+.about-text { max-width: 500px; }
+.about-text h2 { font-size: 35px; color: #d987a8; margin-bottom: 15px; }
+.about-text p { line-height: 1.9; margin-bottom: 15px; }
+
+.services { background: #fff4f8; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px #e8cbd655;
+  transition: .3s;
+  border: 2px solid #fff;
+}
+
+.card:hover {
+  transform: translateY(-9px);
+  border-color: #f5bfd2;
+}
+
+.card .emoji {
+  font-size: 55px;
+  display: block;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 5px 4px #d8c6cc);
+}
+
+.card h3 { color: #d987a8; margin-bottom: 10px; }
+.card p { font-size: 14px; line-height: 1.7; }
+
+.prices { background: white; }
+
+.price-list {
+  max-width: 650px;
+  margin: auto;
+  background: #fff8fb;
+  border-radius: 25px;
+  padding: 20px 30px;
+  box-shadow: 0 10px 30px #eacbd655;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 5px;
+  border-bottom: 2px dashed #f2c9d8;
+  font-weight: 800;
+}
+
+.price-row:last-child { border: none; }
+.price-row strong { color: #df8eae; white-space: nowrap; }
+
+.note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #a28e9a;
+}
+
+.advantages { background: #eaf8ff; }
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.adv-item {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 22px;
+  box-shadow: 0 8px 20px #b9dbe955;
+}
+
+.adv-item span { font-size: 40px; }
+.adv-item h3 { color: #78b9d5; margin: 12px 0 5px; }
+
+.testimonials { background: white; }
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review {
+  background: #fff4f8;
+  padding: 28px;
+  border-radius: 25px;
+  line-height: 1.8;
+}
+
+.review .stars { color: #f0b65c; margin-bottom: 10px; }
+.review h4 { color: #d987a8; margin-top: 15px; }
+
+.contact {
+  background: #fff0f5;
+  text-align: center;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px #eacbd655;
+}
+
+.contact-box p { margin: 12px 0; line-height: 1.8; }
+
+footer {
+  text-align: center;
+  background: #b9e5f7;
+  padding: 30px 15px;
+  color: #527b8d;
+  font-weight: 800;
+}
+
+footer p { margin-top: 8px; font-size: 13px; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+
+@media(max-width: 850px) {
+  .cards, .adv-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { flex-direction: column; text-align: center; }
+  .about { flex-direction: column; text-align: center; }
+  .reviews { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  nav { padding: 15px 5%; }
+  .nav-links { gap: 10px; font-size: 12px; }
+  .nav-links a:not(.btn) { display: none; }
+  .hero { padding: 60px 6%; }
+  section { padding: 65px 6%; }
+  .bunny { font-size: 130px; }
+  .price-list { padding: 15px; }
+  .price-row { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">Laundry<span>Express</span> 🐰</a>
+  <div class="nav-links">
+    <a href="#about">Tentang</a>
+    <a href="#services">Layanan</a>
+    <a href="#prices">Harga</a>
+    <a href="#contact" class="btn">Pesan</a>
+  </div>
+</nav>
+
+<header class="hero dots">
+  <div class="hero-content">
+    <span class="tag">♡ Fresh Clothes, Happy Days ♡</span>
+    <h1>Baju Bersih,<br><span>Hati Happy!</span></h1>
+    <p>
+      Serahkan urusan cucianmu kepada kami!
+      Laundry bersih, wangi, lembut, dan siap menemani
+      aktivitasmu setiap hari.
+    </p>
+    <a class="btn btn-blue" href="#services">Jelajahi Layanan ♡</a>
+    <a class="btn" href="#contact">Pesan Sekarang</a>
+  </div>
+
+  <div class="hero-art">
+    <div class="bubble one"></div>
+    <div class="bubble two"></div>
+    <span class="sparkle a">✦</span>
+    <span class="sparkle b">♡</span>
+    <div class="bunny">🐰</div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="about-art dots-blue">
+    <span>🐰</span>
+    <strong>Clean & Fluffy!</strong>
+  </div>
+  <div class="about-text">
+    <span class="tag">ABOUT US</span>
+    <h2>Kenalan Yuk dengan Kami!</h2>
+    <p>
+      Laundry Express hadir untuk membuat urusan mencuci
+      jadi lebih praktis dan menyenangkan.
+      Kami membantu merawat pakaianmu agar bersih,
+      rapi, dan nyaman digunakan kembali.
+    </p>
+    <p>Karena pakaian bersih adalah awal dari hari yang menyenangkan! ♡</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-title">
+    <small>OUR SERVICES</small>
+    <h2>Layanan Spesial Kami</h2>
+    <p>Pilih layanan yang paling cocok untuk kebutuhanmu!</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="emoji">🫧</span>
+      <h3>Wash & Dry</h3>
+      <p>Cuci dan keringkan pakaian agar bersih dan segar.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">👕</span>
+      <h3>Wash & Iron</h3>
+      <p>Pakaian dicuci, dikeringkan, lalu disetrika rapi.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">✨</span>
+      <h3>Iron Only</h3>
+      <p>Solusi praktis untuk pakaian yang perlu disetrika.</p>
+    </div>
+    <div class="card">
+      <span class="emoji">⚡</span>
+      <h3>Express</h3>
+      <p>Layanan lebih cepat untuk kebutuhan mendesak.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prices dots-blue" id="prices">
+  <div class="section-title">
+    <small>PRICE LIST</small>
+    <h2>Harga Bersahabat ♡</h2>
+    <p>Perawatan pakaian dengan harga yang mudah dipahami.</p>
+  </div>
+
+  <div class="price-list">
+    <div class="price-row">
+      <span>Wash & Dry</span>
+      <strong>Rp6.000 / kg</strong>
+    </div>
+    <div class="price-row">
+      <span>Wash & Iron</span>
+      <strong>Rp8.000 / kg</strong>
+    </div>
+    <div class="price-row">
+      <span>Iron Only</span>
+      <strong>Rp5.000 / kg</strong>
+    </div>
+    <div class="price-row">
+      <span>Express Laundry</span>
+      <strong>Rp11.000 / kg</strong>
+    </div>
+  </div>
+</section>
+
+<section class="advantages">
+  <div class="section-title">
+    <small>WHY CHOOSE US</small>
+    <h2>Kenapa Laundry Express?</h2>
+  </div>
+
+  <div class="adv-grid">
+    <div class="adv-item">
+      <span>🧺</span>
+      <h3>Praktis</h3>
+      <p>Pesan dengan mudah.</p>
+    </div>
+    <div class="adv-item">
+      <span>🌸</span>
+      <h3>Wangi</h3>
+      <p>Pakaian terasa segar.</p>
+    </div>
+    <div class="adv-item">
+      <span>💗</span>
+      <h3>Teliti</h3>
+      <p>Perhatian pada pakaianmu.</p>
+    </div>
+    <div class="adv-item">
+      <span>⏰</span>
+      <h3>Tepat Waktu</h3>
+      <p>Proses sesuai estimasi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-title">
+    <small>HAPPY CUSTOMERS</small>
+    <h2>Kata Mereka ♡</h2>
+  </div>
+
+  <div class="reviews">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      "Pelayanannya praktis dan pakaiannya terasa bersih!"
+      <h4>— Pelanggan 1</h4>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      "Suka banget karena proses pesanannya mudah."
+      <h4>— Pelanggan 2</h4>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      "Baju jadi rapi dan wangi. Recommended!"
+      <h4>— Pelanggan 3</h4>
+    </div>
+  </div>
+</section>
+
+<section class="contact dots" id="contact">
+  <div class="section-title">
+    <small>LET'S GET IN TOUCH</small>
+    <h2>Yuk, Laundry Bareng Kami!</h2>
+    <p>Kelinci kecil kami siap menyambut cucianmu 🐰</p>
+  </div>
+
+  <div class="contact-box">
+    <p>📍 <strong>Alamat:</strong> Tanjung Balai Karimun, Kepulauan Riau</p>
+    <p>🕒 <strong>Jam Operasional:</strong> Senin–Minggu, 08.00–20.00</p>
+    <p>💬 <strong>WhatsApp:</strong> Hubungi kami untuk pemesanan</p>
+    <br>
+    <a class="btn" id="waButton" href="#" target="_blank">
+      Order via WhatsApp ♡
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Laundry<span>Express</span> 🐰</div>
+  <p>Fresh Clothes, Happy Days!</p>
+  <p>© 2026 Laundry Express. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Ganti nomor ini dengan nomor WhatsApp usaha kamu.
+// Gunakan kode negara tanpa tanda + atau angka 0 di depan.
+const nomorWhatsApp = "6281234567890";
+
+const pesan = encodeURIComponent(
+  "Halo Laundry Express! Saya ingin bertanya tentang layanan laundry."
+);
+
+document.getElementById("waButton").href =
+  `https://wa.me/${nomorWhatsApp}?text=${pesan}`;
+</script>
+
+</body>
+</html>
